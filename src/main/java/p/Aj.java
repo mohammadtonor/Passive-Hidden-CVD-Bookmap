@@ -94,8 +94,11 @@ public final class Aj {
         if (!this.dataIntegrityMonitor.isRecoveryValidating() || l <= this.committedEpoch || l != this.dataIntegrityMonitor.getPendingEpoch() || l2 != this.dataIntegrityMonitor.getValidationBoundarySerial()) {
             return false;
         }
-        this.pendingBidAccumulator = new Ah();
-        this.pendingAskAccumulator = new Ah();
+        this.pendingBidAccumulator = new Ah(
+                this.committedBidAccumulator.getCumulativeSum());
+
+        this.pendingAskAccumulator = new Ah(
+                this.committedAskAccumulator.getCumulativeSum());
         this.pendingEpoch = l;
         this.pendingBoundarySerial = l2;
         this.pendingBoundaryFrameNs = l3;

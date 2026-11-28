@@ -4,9 +4,20 @@ package p;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class Ah {
-    private final AtomicReference<A> state = new AtomicReference<A>(new A(0.0, 0L, 0L));
+    private final AtomicReference<A> state;
 
+    public Ah() {
+        this(0.0);
+    }
 
+    public Ah(double initialCumulativeSum) {
+        double initial = Double.isFinite(initialCumulativeSum)
+                ? clampCumulative(initialCumulativeSum)
+                : 0.0;
+
+        this.state = new AtomicReference<>(
+                new A(initial, 0L, 0L));
+    }
 
     public void addDelta(double d, long l) {
         double d2;
